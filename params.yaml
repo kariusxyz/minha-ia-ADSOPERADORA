@@ -1,0 +1,40 @@
+seed: 42
+split_ratio: 0.9
+
+data:
+  raw_path: "data/raw/sms_recebidos.md"
+  clean_path: "data/processed/dataset_promocoes.txt"
+  vocab_path: "data/processed/vocab.json"
+  train_tensor: "data/processed/train.pt"
+  val_tensor: "data/processed/val.pt"
+
+experimentos:
+  passo1_baseline:
+    tipo: "bigram"
+    T: 160
+    batch_size: 32
+    max_steps: 2500
+    lr: 0.01
+    checkpoint: "models/baseline_bigram.pt"
+
+  passo2_minigpt_basico:
+    tipo: "minigpt"
+    d: 32
+    T: 16
+    L: 1
+    h: 2
+    batch_size: 32
+    max_steps: 2500
+    lr: 0.0003
+    checkpoint: "models/minigpt_curto.pt"
+
+  passo3_minigpt_completo:
+    tipo: "minigpt"
+    d: 64
+    T: 160
+    L: 3
+    h: 4
+    batch_size: 32
+    max_steps: 2500
+    lr: 0.0003
+    checkpoint: "models/minigpt_completo.pt"

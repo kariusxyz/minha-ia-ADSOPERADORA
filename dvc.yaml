@@ -1,0 +1,51 @@
+stages:
+  preparar_dados:
+    cmd: python3 src/data/build_dataset.py
+    deps:
+      - data/raw
+      - src/data/build_dataset.py
+    params:
+      - seed
+      - split_ratio
+      - data
+    outs:
+      - data/processed
+
+  treinar_modelos:
+    cmd: python3 src/training/train.py
+    deps:
+      - data/processed
+      - src/models/baseline.py
+      - src/models/minigpt.py
+      - src/training/train.py
+    params:
+      - seed
+      - experimentos
+    outs:
+      - models
+      - reports/training_curves.json
+
+  avaliar_hipotese:
+    cmd: python3 src/evaluation/evaluate.py
+    deps:
+      - data/processed
+      - models
+      - src/models/baseline.py
+      - src/models/minigpt.py
+      - src/evaluation/evaluate.py
+    params:
+      - seed
+      - experimentos
+    metrics:
+      - reports/metrics/eval_h1.json:
+          cache: false
+    outs:
+      - reports/results_h1.md
+
+  gerar_graficos:
+    cmd: python3 src/evaluation/plot_curves.py
+    deps:
+      - reports/training_curves.json
+      - src/evaluation/plot_curves.py
+    outs:
+      - reports/figures/comparacao_val_loss_h1.png

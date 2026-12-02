@@ -1,0 +1,83 @@
+[
+  {
+    "experimento": "passo1_baseline",
+    "descricao": "Baseline Bigram",
+    "T": 160,
+    "num_params": 7569,
+    "val_loss": 2.5018,
+    "val_ppl": 12.21,
+    "taxa_validas": 50.0,
+    "train_time_sec": 5.48,
+    "amostras_destaque": [
+      {
+        "prompt": "OFERTA ",
+        "texto": "OFERTA c IMime Re conuderareme cita go sess:///co. pr pr eme ITutaimoleres dom fomoveme 5GB anaraitir CO onober,020 us Cl! a cam aia be q",
+        "valida": true
+      },
+      {
+        "prompt": "Aproveite ",
+        "texto": "Aproveite 5.",
+        "valida": false
+      },
+      {
+        "prompt": "Recarregue ",
+        "texto": "Recarregue CLAp PP clive ce 10 prostaitrose costo htar a poue 10GAcu + bare tela de diras AIGB tese daltagua dora R$34,9/ ha de bo e am 190GB",
+        "valida": true
+      }
+    ]
+  },
+  {
+    "experimento": "passo2_minigpt_basico",
+    "descricao": "MiniGPT Curto (L=1, d=32, h=2)",
+    "T": 16,
+    "num_params": 18839,
+    "val_loss": 2.3105,
+    "val_ppl": 10.08,
+    "taxa_validas": 45.0,
+    "train_time_sec": 11.49,
+    "amostras_destaque": [
+      {
+        "prompt": "OFERTA ",
+        "texto": "OFERTA c IMimes Reconude artena ita go sessp///bive paro emerando por por raom fou pareu abranar GB condo dons R$20 ulint! a com aia be q",
+        "valida": true
+      },
+      {
+        "prompt": "Aproveite ",
+        "texto": "Aproveite pra la pou mainude com cotimiar no fains ce NechttpsAATA20 RATAcarestes: sisa APRAprecompp/m/GB etitomralt. AS:/Ap/bes:/claro. Re",
+        "valida": false
+      },
+      {
+        "prompt": "Recarregue ",
+        "texto": "Recarregue paro Pa clarole cefeustay]item e costos///0 po/ces:/t///ubimes.clar a de diras Appecamaredartagua do a dinda Y ha de pote am 190Gu",
+        "valida": false
+      }
+    ]
+  },
+  {
+    "experimento": "passo3_minigpt_completo",
+    "descricao": "MiniGPT Completo (L=3, d=64, h=4)",
+    "T": 160,
+    "num_params": 170967,
+    "val_loss": 1.4291,
+    "val_ppl": 4.17,
+    "taxa_validas": 75.0,
+    "train_time_sec": 191.13,
+    "amostras_destaque": [
+      {
+        "prompt": "OFERTA ",
+        "texto": "OFERTA A VODON! Recarregue a partivago de R$20 val. Contus e Int, efo prestao seu R$10,000, anclaisibem hono 10GB de bonus para REZAS R$3",
+        "valida": true
+      },
+      {
+        "prompt": "Aproveite ",
+        "texto": "Aproveite 30 dias para inte! Recarregue a partir de R$17 hojeica e agandos para NAC 988 cais dias poras ponticom",
+        "valida": true
+      },
+      {
+        "prompt": "Recarregue ",
+        "texto": "Recarregue partes dia val e 10GB pagair R$29,9 dis. 7 dias de valdado abaia! Claro controle e p/ apenas aproveita eclaro esa dias aproveite s",
+        "valida": true
+      }
+    ]
+  }
+]

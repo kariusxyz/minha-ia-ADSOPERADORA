@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiniGPT Operadora — Gerador de SMS Promocional</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="chat-header">
+      <div class="header-info">
+        <h1>MiniGPT SMS Promocional</h1>
+        <span class="badge-status">Modelo Ativo (T=160)</span>
+      </div>
+      <div class="temp-control">
+        <label for="temperature">Criatividade (<span id="temp-value">0.75</span>):</label>
+        <input type="range" id="temperature" min="0.30" max="1.20" step="0.05" value="0.75" />
+      </div>
+    </header>
+
+    <main id="chat-messages" class="chat-messages">
+      <div class="message bot-message">
+        <div class="bubble">
+          <p>Digite uma palavra-chave abaixo (ex: <strong>OFERTA</strong>, <strong>Recarregue</strong>, <strong>Claro flex</strong>) e eu gero uma proposta de SMS promocional.</p>
+        </div>
+      </div>
+    </main>
+
+    <div class="quick-prompts">
+      <button type="button" class="chip" data-prompt="OFERTA">OFERTA</button>
+      <button type="button" class="chip" data-prompt="Aproveite">Aproveite</button>
+      <button type="button" class="chip" data-prompt="Recarregue R$">Recarregue R$</button>
+      <button type="button" class="chip" data-prompt="Venha para o Claro flex">Claro flex</button>
+      <button type="button" class="chip" data-prompt="IMPERDIVEL:">IMPERDIVEL:</button>
+    </div>
+
+    <form id="chat-form" class="chat-input-area">
+      <input
+        type="text"
+        id="prompt-input"
+        placeholder="Digite a palavra-chave da promoção..."
+        autocomplete="off"
+        maxlength="80"
+        required
+      />
+      <button type="submit" id="send-btn">Gerar SMS</button>
+    </form>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

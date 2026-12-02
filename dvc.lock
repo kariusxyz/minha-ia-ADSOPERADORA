@@ -1,0 +1,156 @@
+schema: '2.0'
+stages:
+  preparar_dados:
+    cmd: python3 src/data/build_dataset.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: fafdfb755c91addc37a0c7d56b25393e.dir
+      size: 217117
+      nfiles: 1
+    - path: src/data/build_dataset.py
+      hash: md5
+      md5: f453f3988f59a35d066fd1be71f54d48
+      size: 5034
+    params:
+      params.yaml:
+        data:
+          raw_path: data/raw/sms_recebidos.md
+          clean_path: data/processed/dataset_promocoes.txt
+          vocab_path: data/processed/vocab.json
+          train_tensor: data/processed/train.pt
+          val_tensor: data/processed/val.pt
+        seed: 42
+        split_ratio: 0.9
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 7635f0737f8a1113da02118484027133.dir
+      size: 590817
+      nfiles: 4
+  treinar_modelos:
+    cmd: python3 src/training/train.py
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 7635f0737f8a1113da02118484027133.dir
+      size: 590817
+      nfiles: 4
+    - path: src/models/baseline.py
+      hash: md5
+      md5: c4fe51ad98d94480cacecfce4850e2ac
+      size: 1446
+    - path: src/models/minigpt.py
+      hash: md5
+      md5: 90df3feaac7637e19502dd1770617733
+      size: 4330
+    - path: src/training/train.py
+      hash: md5
+      md5: 9c623597d3a2a7fd978e6dc41a9c4ec5
+      size: 9654
+    params:
+      params.yaml:
+        experimentos:
+          passo1_baseline:
+            tipo: bigram
+            T: 160
+            batch_size: 32
+            max_steps: 2500
+            lr: 0.01
+            checkpoint: models/baseline_bigram.pt
+          passo2_minigpt_basico:
+            tipo: minigpt
+            d: 32
+            T: 16
+            L: 1
+            h: 2
+            batch_size: 32
+            max_steps: 2500
+            lr: 0.0003
+            checkpoint: models/minigpt_curto.pt
+          passo3_minigpt_completo:
+            tipo: minigpt
+            d: 64
+            T: 160
+            L: 3
+            h: 4
+            batch_size: 32
+            max_steps: 2500
+            lr: 0.0003
+            checkpoint: models/minigpt_completo.pt
+        seed: 42
+    outs:
+    - path: models
+      hash: md5
+      md5: a3c3445a419f90e8395162dc148deaaa.dir
+      size: 2065921
+      nfiles: 3
+    - path: reports/training_curves.json
+      hash: md5
+      md5: 952ab44aa41f0dbdbd777080112dd3e6
+      size: 3396
+  avaliar_hipotese:
+    cmd: python3 src/evaluation/evaluate.py
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 7635f0737f8a1113da02118484027133.dir
+      size: 590817
+      nfiles: 4
+    - path: models
+      hash: md5
+      md5: a3c3445a419f90e8395162dc148deaaa.dir
+      size: 2065921
+      nfiles: 3
+    - path: src/evaluation/evaluate.py
+      hash: md5
+      md5: 1a0a8e36aa7191fae917fcc6bf5acd56
+      size: 9770
+    - path: src/models/baseline.py
+      hash: md5
+      md5: c4fe51ad98d94480cacecfce4850e2ac
+      size: 1446
+    - path: src/models/minigpt.py
+      hash: md5
+      md5: 90df3feaac7637e19502dd1770617733
+      size: 4330
+    params:
+      params.yaml:
+        experimentos:
+          passo1_baseline:
+            tipo: bigram
+            T: 160
+            batch_size: 32
+            max_steps: 2500
+            lr: 0.01
+            checkpoint: models/baseline_bigram.pt
+          passo2_minigpt_basico:
+            tipo: minigpt
+            d: 32
+            T: 16
+            L: 1
+            h: 2
+            batch_size: 32
+            max_steps: 2500
+            lr: 0.0003
+            checkpoint: models/minigpt_curto.pt
+          passo3_minigpt_completo:
+            tipo: minigpt
+            d: 64
+            T: 160
+            L: 3
+            h: 4
+            batch_size: 32
+            max_steps: 2500
+            lr: 0.0003
+            checkpoint: models/minigpt_completo.pt
+        seed: 42
+    outs:
+    - path: reports/metrics/eval_h1.json
+      hash: md5
+      md5: 720b4d68263b5adeba90b275d3096346
+      size: 2743
+    - path: reports/results_h1.md
+      hash: md5
+      md5: 5d1dd2dea7e5ea468e91682f52aaa765
+      size: 2496

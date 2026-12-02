@@ -1,0 +1,17 @@
+.git/
+.gitignore
+.venv/
+.dvc/
+__pycache__/
+*.pyc
+*.pyo
+mlflow.db
+mlruns/
+data/raw/
+data/processed/dataset_promocoes.txt
+data/processed/train.pt
+data/processed/val.pt
+models/baseline_bigram.pt
+models/minigpt_curto.pt
+reports/
+tests/

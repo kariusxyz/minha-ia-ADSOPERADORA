@@ -1,11 +1,17 @@
-.venv/
-__pycache__/
-.pytest_cache/
-mlruns/
-models/*.pt
-.env
+# Ambiente e cache Python
 .venv/
 __pycache__/
 *.pyc
+*.pyo
+.pytest_cache/
+
+# Banco e artefatos locais do MLflow
 mlflow.db
 mlruns/
+
+# Dados brutos e pesos pesados (gerenciados via DVC)
+data/raw/
+data/processed/dataset_promocoes.txt
+data/processed/train.pt
+data/processed/val.pt
+models/*.pt
